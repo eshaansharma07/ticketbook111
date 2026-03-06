@@ -1,0 +1,28 @@
+{
+  "name": "concurrent-ticket-booking-system",
+  "version": "1.0.0",
+  "description": "Concurrent ticket booking system with seat locking using Express and Upstash Redis",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node src/server.js",
+    "start": "node src/server.js",
+    "check": "node -e \"console.log('No lint configured')\"",
+    "test:smoke": "node src/smoke-test.js",
+    "test:load": "artillery run tests/load-test.yml"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.35.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "nanoid": "^5.1.5",
+    "serverless-http": "^3.2.0"
+  },
+  "devDependencies": {
+    "artillery": "^2.0.22"
+  }
+}

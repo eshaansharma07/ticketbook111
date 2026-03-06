@@ -1,0 +1,19 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 20
+      arrivalRate: 20
+scenarios:
+  - name: "Compete for one seat lock"
+    flow:
+      - post:
+          url: "/api/lock"
+          json:
+            userId: "load-user"
+            seatIds: ["R1C1"]
+      - think: 1
+      - post:
+          url: "/api/release"
+          json:
+            userId: "load-user"
+            seatIds: ["R1C1"]

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Concurrent Ticket Booking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="panel hero">
+        <p class="eyebrow">Concurrent Ticket Booking System</p>
+        <h1>Seat Locking with Redis + Express</h1>
+        <p>
+          Live lock states, optimistic conflict handling, and booking confirmation with
+          lock-expiry protection.
+        </p>
+      </section>
+
+      <section class="panel controls">
+        <div class="group">
+          <label for="userId">User ID</label>
+          <input id="userId" placeholder="e.g. kanav-user-01" />
+        </div>
+        <div class="group inline">
+          <button id="initBtn" class="btn btn-blue">Init Seats</button>
+          <button id="refreshBtn" class="btn btn-yellow">Refresh</button>
+          <button id="lockBtn" class="btn btn-orange">Lock Selected</button>
+          <button id="confirmBtn" class="btn btn-green">Confirm Booking</button>
+          <button id="releaseBtn" class="btn btn-ghost">Release Selected</button>
+        </div>
+      </section>
+
+      <section class="panel stats" id="stats"></section>
+
+      <section class="panel seats-wrapper">
+        <div class="legend">
+          <span><i class="dot available"></i> Available</span>
+          <span><i class="dot locked"></i> Locked</span>
+          <span><i class="dot booked"></i> Booked</span>
+          <span><i class="dot selected"></i> Selected</span>
+        </div>
+        <div id="seatGrid" class="seat-grid"></div>
+      </section>
+
+      <section class="panel terminal">
+        <pre id="log"></pre>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
